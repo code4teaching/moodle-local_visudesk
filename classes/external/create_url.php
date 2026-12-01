@@ -113,7 +113,11 @@ class create_url extends external_api {
      */
     public static function clean_url(string $url): string {
         $url = trim($url);
-        if ($url !== '' && !preg_match('~^[a-z][a-z0-9+.-]*://~i', $url)) {
+        if (preg_match('~^[a-z][a-z0-9+.-]*:(?!\d)~i', $url) && !preg_match('~^https?://~i', $url)) {
+            // Another scheme such as javascript: or mailto:.
+            throw new \moodle_exception('invalidurl', 'local_visudesk', '', s($url));
+        }
+        if ($url !== '' && !preg_match('~^https?://~i', $url)) {
             $url = 'https://' . $url;
         }
         $scheme = strtolower((string)parse_url($url, PHP_URL_SCHEME));

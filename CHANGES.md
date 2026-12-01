@@ -1,5 +1,12 @@
 # Changes
 
+## 1.3.1 (2026-12-01)
+
+- `local_visudesk_update_label` failed with "record not found": Moodle needs the course module to take the name
+  from the text.
+- `local_visudesk_create_url` refuses addresses with another scheme (`javascript:`, `mailto:` …) with a clear message
+  instead of putting `https://` in front.
+
 ## 1.3.0 (2026-12-01)
 
 - New functions for course content that is not a file: `local_visudesk_create_label` and `update_label` (text and

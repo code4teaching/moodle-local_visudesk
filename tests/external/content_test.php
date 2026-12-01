@@ -91,8 +91,14 @@ final class content_test extends \advanced_testcase {
         $course = $gen->create_course(['numsections' => 1]);
         $this->setUser($gen->create_and_enrol($course, 'editingteacher'));
 
-        $this->expectException(\moodle_exception::class);
-        create_url::execute($course->id, 1, 'Böse', 'javascript:alert(1)');
+        try {
+            create_url::execute($course->id, 1, 'Böse', 'javascript:alert(1)');
+            $this->fail('javascript: was accepted');
+        } catch (\moodle_exception $e) {
+            $this->assertStringNotContainsString('https://', $e->getMessage());
+        }
+        // A host with a port is still an address.
+        $this->assertSame('https://example.org:8080/x', create_url::clean_url('example.org:8080/x'));
     }
 
     /**

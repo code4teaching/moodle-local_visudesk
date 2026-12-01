@@ -64,7 +64,10 @@ class update_label extends external_api {
         $record = $DB->get_record('label', ['id' => $cm->instance], '*', MUST_EXIST);
         $record->intro = $params['text'];
         $record->introformat = FORMAT_HTML;
-        $record->name = get_label_name((object)['intro' => $record->intro, 'introformat' => FORMAT_HTML, 'name' => '']);
+        // Moodle takes the name from the text; it needs the course module for the text's context.
+        $record->name = get_label_name((object)[
+            'intro' => $record->intro, 'introformat' => FORMAT_HTML, 'name' => '', 'coursemodule' => $cm->id,
+        ]);
         $record->timemodified = time();
         $DB->update_record('label', $record);
 
