@@ -92,6 +92,51 @@ $functions = [
         'type'         => 'write',
         'capabilities' => 'moodle/course:visibility',
     ],
+    'local_visudesk_create_label' => [
+        'classname'    => 'local_visudesk\external\create_label',
+        'description'  => 'Creates a text and media area (a note or heading on the course page) in a course section. ' .
+            'New ones are hidden unless visible=1.',
+        'type'         => 'write',
+        'capabilities' => 'mod/label:addinstance',
+    ],
+    'local_visudesk_update_label' => [
+        'classname'    => 'local_visudesk\external\update_label',
+        'description'  => 'Changes the text of a text and media area.',
+        'type'         => 'write',
+        'capabilities' => 'moodle/course:manageactivities',
+    ],
+    'local_visudesk_create_url' => [
+        'classname'    => 'local_visudesk\external\create_url',
+        'description'  => 'Creates a link (http or https) in a course section, by default opening in a new window. ' .
+            'New links are hidden unless visible=1.',
+        'type'         => 'write',
+        'capabilities' => 'mod/url:addinstance',
+    ],
+    'local_visudesk_update_url' => [
+        'classname'    => 'local_visudesk\external\update_url',
+        'description'  => 'Changes name and/or address of a link.',
+        'type'         => 'write',
+        'capabilities' => 'moodle/course:manageactivities',
+    ],
+    'local_visudesk_create_page' => [
+        'classname'    => 'local_visudesk\external\create_page',
+        'description'  => 'Creates a page with HTML content in a course section. New pages are hidden unless visible=1.',
+        'type'         => 'write',
+        'capabilities' => 'mod/page:addinstance',
+    ],
+    'local_visudesk_update_page' => [
+        'classname'    => 'local_visudesk\external\update_page',
+        'description'  => 'Changes name and/or content of a page.',
+        'type'         => 'write',
+        'capabilities' => 'moodle/course:manageactivities',
+    ],
+    'local_visudesk_set_completion' => [
+        'classname'    => 'local_visudesk\external\set_completion',
+        'description'  => 'Sets when an activity counts as done: none, manual (students tick it off), view or submit ' .
+            '(assignments). Switches completion tracking on in the course if needed.',
+        'type'         => 'write',
+        'capabilities' => 'moodle/course:manageactivities',
+    ],
     'local_visudesk_create_assign' => [
         'classname'    => 'local_visudesk\external\create_assign',
         'description'  => 'Creates an assignment (file submissions, due date, task with attached files, feedback files on).',

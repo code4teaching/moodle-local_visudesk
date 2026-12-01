@@ -1,5 +1,17 @@
 # Changes
 
+## 1.3.0 (2026-12-01)
+
+- New functions for course content that is not a file: `local_visudesk_create_label` and `update_label` (text and
+  media area, e.g. a note or a heading), `create_url` and `update_url` (link, only http and https, by default in a
+  new window), `create_page` and `update_page` (page with HTML content). New items are hidden unless `visible=1`,
+  as with files.
+- `local_visudesk_set_completion`: when an activity counts as done – not tracked, ticked off by the students, when
+  viewed or when submitted (assignments). Switches completion tracking on in the course if needed; existing states
+  are recalculated.
+- With these, everything the plugin *AI Course Creator* (`local_aicoursecreator`) offered is covered, apart from
+  restrictions by the completion of other activities.
+
 ## 1.2.2 (2026-11-28)
 
 - Code style of the VisuGrade sync code (multi-line function calls); a test no longer depends on the database's row

@@ -30,6 +30,13 @@ Moodle core cannot create file resources or folders through web services, and `c
 | `local_visudesk_set_visibility` | Shows or hides any activity or resource. |
 | `local_visudesk_set_course_visibility` | Shows or hides a whole course (only this setting, `moodle/course:visibility`). |
 | `local_visudesk_set_availability` | Plans when an activity becomes available (date restriction "from", other restrictions stay). |
+| `local_visudesk_create_label` | Creates a text and media area (a note or heading on the course page). |
+| `local_visudesk_update_label` | Changes the text of a text and media area. |
+| `local_visudesk_create_url` | Creates a link (http or https), by default opening in a new window. |
+| `local_visudesk_update_url` | Changes name and/or address of a link. |
+| `local_visudesk_create_page` | Creates a page with HTML content. |
+| `local_visudesk_update_page` | Changes name and/or content of a page. |
+| `local_visudesk_set_completion` | Sets when an activity counts as done: not tracked, manual, when viewed, when submitted (assignments); switches completion tracking on in the course if needed. |
 | `local_visudesk_create_assign` | Creates an assignment with file submissions, due date and attached task files; feedback files on; points, a scale or no grade; optional marking workflow. |
 | `local_visudesk_set_assign_duedate` | Changes the due date of an assignment. |
 | `local_visudesk_update_assign` | Changes an assignment: name, task description, attached files, due date, grade type and marking workflow (only what is passed). |
