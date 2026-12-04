@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_visudesk';
-$plugin->version   = 2026120101;
+$plugin->version   = 2026120400;
 $plugin->requires  = 2025041400; // Moodle 5.0.
 $plugin->maturity  = MATURITY_BETA;
-$plugin->release   = '1.3.1';
+$plugin->release   = '1.4.0';
