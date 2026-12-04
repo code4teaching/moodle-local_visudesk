@@ -59,6 +59,8 @@ Moodle core cannot create file resources or folders through web services, and `c
 | `local_visudesk_get_plan` | Returns the caller's **own** lesson planning for a date range (optionally only what changed since a time). |
 | `local_visudesk_save_plan_entry` | Saves changes to one lesson of the caller's own planning, field by field; a field changed meanwhile on another device is refused instead of overwritten. |
 | `local_visudesk_import_plan` | First upload of a planning the app kept locally; never overwrites what is already there. |
+| `local_visudesk_get_settings` | Returns the caller's **own** VisuDesk settings shared between devices (optionally only what changed since a time). |
+| `local_visudesk_save_setting` | Saves or removes one shared setting; a setting changed meanwhile on another device is not overwritten. |
 
 Files are sent in the request as `{filename, content}` with the content base64 encoded. Each file must not be larger
 than the upload limit of the course. New resources and folders are hidden unless `visible=1`.
@@ -116,6 +118,15 @@ fields are merged and only a change to the same field is refused.
 - Planning not changed for two years is removed by the scheduled task *Remove old lesson planning* (setting *Keep
   planning for (days)*, 0 = keep until the account is deleted). Deleting an account removes its planning.
 - The privacy API exports and deletes the planning (user context).
+
+## Shared settings
+
+Since 1.4.0 VisuDesk keeps a few of the teacher's own settings in Moodle as well, so the Mac and the iPad agree – first
+of all which Moodle course belongs to which lesson of the timetable. Each setting is one record in
+`local_visudesk_setting` (name, JSON value, time of the last change). The value holds course ids, classes, subjects and
+lesson times, no data about students. Saving sends the time the app last knew; if another device changed the setting
+meanwhile, nothing is overwritten. Only the teacher reads and writes their settings; deleting the account removes
+them, and the privacy API exports and deletes them.
 
 ## License
 

@@ -1,5 +1,12 @@
 # Changes
 
+## 1.4.0 (2026-12-04)
+
+- Shared settings: `local_visudesk_get_settings` and `local_visudesk_save_setting` keep a teacher's own VisuDesk
+  settings in Moodle (new table `local_visudesk_setting`), so the Mac and the iPad agree – first of all which course
+  belongs to which lesson of the timetable. A setting changed meanwhile on another device is not overwritten.
+  Privacy API, account deletion and tests included.
+
 ## 1.3.1 (2026-12-01)
 
 - `local_visudesk_update_label` failed with "record not found": Moodle needs the course module to take the name

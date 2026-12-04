@@ -22,6 +22,7 @@ use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
 use core_privacy\tests\provider_testcase;
 use local_visudesk\local\planstore;
+use local_visudesk\local\settingsstore;
 
 /**
  * Privacy tests: export and deletion of the lesson planning.
@@ -61,5 +62,25 @@ final class provider_test extends provider_testcase {
 
         provider::delete_data_for_all_users_in_context(\context_user::instance($other->id));
         $this->assertSame(0, $DB->count_records(planstore::TABLE));
+    }
+
+    /**
+     * Shared settings: found, exported, deleted – also for a user who planned nothing.
+     */
+    public function test_settings(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $user = $this->getDataGenerator()->create_user();
+        settingsstore::save($user->id, 'zuordnung', '{"stundenplan":{"412":[{"klasse":"11BÜA","fach":"ATU"}]}}', 0);
+        $context = \context_user::instance($user->id);
+
+        $this->assertSame([$context->id], array_map('intval', provider::get_contexts_for_userid($user->id)->get_contextids()));
+        provider::export_user_data(new approved_contextlist($user, 'local_visudesk', [$context->id]));
+        $data = writer::with_context($context)->get_data([get_string('privacy:path:setting', 'local_visudesk')]);
+        $this->assertSame('zuordnung', $data->settings[0]->name);
+        $this->assertSame('11BÜA', $data->settings[0]->value->stundenplan->{'412'}[0]->klasse);
+
+        provider::delete_data_for_all_users_in_context($context);
+        $this->assertSame(0, $DB->count_records(settingsstore::TABLE));
     }
 }

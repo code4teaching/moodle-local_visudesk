@@ -68,11 +68,12 @@ class observer {
     }
 
     /**
-     * Removes the planning of a deleted user (also when local_inactiveusers deletes old accounts).
+     * Removes the planning and shared settings of a deleted user (also when local_inactiveusers deletes old accounts).
      *
      * @param \core\event\user_deleted $event
      */
     public static function user_deleted(\core\event\user_deleted $event): void {
         local\planstore::delete_user((int)$event->objectid);
+        local\settingsstore::delete_user((int)$event->objectid);
     }
 }

@@ -95,5 +95,22 @@ function xmldb_local_visudesk_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112700, 'local', 'visudesk');
     }
 
+    if ($oldversion < 2026120400) {
+        // Shared app settings (e.g. which course belongs to which lesson), so the Mac and the iPad agree.
+        $table = new xmldb_table('local_visudesk_setting');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('userid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('name', XMLDB_TYPE_CHAR, '30', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('value', XMLDB_TYPE_TEXT, null, null, XMLDB_NOTNULL, null, null);
+        $table->add_field('timemodified', XMLDB_TYPE_INTEGER, '15', null, XMLDB_NOTNULL, null, '0');
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_key('userid', XMLDB_KEY_FOREIGN, ['userid'], 'user', ['id']);
+        $table->add_index('username', XMLDB_INDEX_UNIQUE, ['userid', 'name']);
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+        upgrade_plugin_savepoint(true, 2026120400, 'local', 'visudesk');
+    }
+
     return true;
 }
