@@ -13,6 +13,7 @@
 //
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
 namespace local_visudesk\external;
 
 use local_visudesk\local\settingsstore;
@@ -44,8 +45,8 @@ final class settings_test extends \advanced_testcase {
         $this->assertFalse($first['conflict']);
         $this->assertGreaterThan(0, $first['timemodified']);
         $read = get_settings::execute();
-        $this->assertSame([['name' => 'zuordnung', 'value' => self::VALUE, 'timemodified' => $first['timemodified']]],
-            $read['settings']);
+        $expected = [['name' => 'zuordnung', 'value' => self::VALUE, 'timemodified' => $first['timemodified']]];
+        $this->assertSame($expected, $read['settings']);
         $this->assertSame([], get_settings::execute($first['timemodified'])['settings']);
 
         $second = save_setting::execute('zuordnung', '{"stundenplan":{}}', $first['timemodified']);
@@ -89,7 +90,8 @@ final class settings_test extends \advanced_testcase {
     public function test_refused(): void {
         $this->resetAfterTest();
         $this->setUser($this->getDataGenerator()->create_user());
-        foreach ([['Zuordnung', '{}'], ['a b', '{}'], ['zuordnung', '{kaputt'], ['zuordnung', str_repeat('x', 70000)]] as [$n, $v]) {
+        $bad = [['Zuordnung', '{}'], ['a b', '{}'], ['zuordnung', '{kaputt'], ['zuordnung', str_repeat('x', 70000)]];
+        foreach ($bad as [$n, $v]) {
             try {
                 save_setting::execute($n, $v, 0);
                 $this->fail("accepted $n");

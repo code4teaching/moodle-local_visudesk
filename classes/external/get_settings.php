@@ -13,6 +13,7 @@
 //
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
 namespace local_visudesk\external;
 
 use core_external\external_api;
@@ -38,8 +39,12 @@ class get_settings extends external_api {
      */
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
-            'since' => new external_value(PARAM_INT, 'Only settings changed after this time (milliseconds), 0 = all',
-                VALUE_DEFAULT, 0),
+            'since' => new external_value(
+                PARAM_INT,
+                'Only settings changed after this time (milliseconds), 0 = all',
+                VALUE_DEFAULT,
+                0
+            ),
         ]);
     }
 

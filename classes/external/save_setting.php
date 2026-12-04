@@ -13,6 +13,7 @@
 //
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
 namespace local_visudesk\external;
 
 use core_external\external_api;
@@ -53,8 +54,10 @@ class save_setting extends external_api {
      */
     public static function execute(string $name, string $value, int $basis): array {
         global $USER;
-        $params = self::validate_parameters(self::execute_parameters(),
-            ['name' => $name, 'value' => $value, 'basis' => $basis]);
+        $params = self::validate_parameters(
+            self::execute_parameters(),
+            ['name' => $name, 'value' => $value, 'basis' => $basis]
+        );
         get_plan::check_user();
         return settingsstore::save((int)$USER->id, $params['name'], $params['value'], $params['basis']);
     }

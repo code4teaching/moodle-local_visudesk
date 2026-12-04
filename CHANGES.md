@@ -1,5 +1,9 @@
 # Changes
 
+## 1.4.1 (2026-12-04)
+
+- Code style of the new settings functions and their tests (Moodle code checker).
+
 ## 1.4.0 (2026-12-04)
 
 - Shared settings: `local_visudesk_get_settings` and `local_visudesk_save_setting` keep a teacher's own VisuDesk
